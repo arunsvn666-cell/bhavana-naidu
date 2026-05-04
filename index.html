@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Bhavana's Garden of Wonders | Harvest School</title>
+  <!-- Google Fonts for a friendly, whimsical feel -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fef9e4 0%, #fff3e0 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #3b2a1f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+
+    /* floating shapes background (playful) */
+    .bg-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-shapes div {
+      position: absolute;
+      background: rgba(255, 215, 150, 0.2);
+      border-radius: 60% 40% 70% 30%;
+      animation: float 18s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(5deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    /* header / hero section */
+    .hero {
+      background: rgba(255, 248, 225, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 3rem;
+      padding: 2rem 2rem 2rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ffe2b5;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      background: #ffcf9a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem auto;
+      box-shadow: 0 15px 20px rgba(0, 0, 0, 0.1);
+      border: 4px solid #fff2df;
+    }
+
+    .avatar i {
+      font-size: 5rem;
+      color: #c26b2e;
+      text-shadow: 2px 2px 0 #ffe0b5;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.2rem;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #d67a2c, #b95f1a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .school-tag {
+      background: #f7d9a8;
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-top: 0.25rem;
+      color: #754e1f;
+      box-shadow: inset 0 -1px 0 #ffefcf, 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .school-tag i {
+      margin-right: 6px;
+    }
+
+    .greeting {
+      font-size: 1.25rem;
+      background: #fff7ea;
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      margin-top: 1.2rem;
+      font-weight: 500;
+      border-left: 6px solid #f3b46a;
+    }
+
+    /* two column hobby showcase */
+    .hobby-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    .hobby-card {
+      flex: 1;
+      min-width: 240px;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      box-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ffe2be;
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 30px -12px rgba(160, 100, 30, 0.2);
+    }
+
+    .icon-circle {
+      background: #feecd8;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem auto;
+    }
+
+    .icon-circle i {
+      font-size: 3.5rem;
+      color: #d67a2c;
+    }
+
+    .hobby-card h3 {
+      font-size: 2rem;
+      font-family: 'Fredoka One', cursive;
+      margin-bottom: 0.5rem;
+      color: #aa5c24;
+    }
+
+    .hobby-desc {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #5d3e1f;
+      margin: 0.5rem 0;
+    }
+
+    .fun-fact {
+      background: #fff3e4;
+      border-radius: 1.2rem;
+      padding: 0.7rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #a15520;
+      display: inline-block;
+      width: 100%;
+    }
+
+    /* daily inspiration grid */
+    .inspire-section {
+      background: #fff3e2;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    .inspire-section h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      color: #b45f28;
+      margin-bottom: 1rem;
+    }
+
+    .inspire-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .inspire-item {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      width: 140px;
+    }
+
+    .inspire-item i {
+      font-size: 2.8rem;
+      color: #d67a2c;
+      margin-bottom: 0.5rem;
+    }
+
+    /* about & quote */
+    .message-box {
+      background: #faeecd;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin: 2rem 0;
+      border-left: 12px solid #f3b162;
+      font-style: normal;
+    }
+
+    .message-box p {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .quote {
+      font-size: 1.4rem;
+      font-family: 'Fredoka One', cursive;
+      margin-top: 0.5rem;
+      color: #774e20;
+    }
+
+    /* favorites / mini gallery */
+    .mini-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 0.8rem 1.2rem;
+      width: 150px;
+      text-align: center;
+      font-weight: 600;
+      transition: all 0.2s;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.03);
+      border: 1px solid #fad8aa;
+    }
+
+    .gallery-card i {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    /* contact / footer */
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: #fff0dd;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .footer i {
+      margin: 0 4px;
+      color: #c46c2b;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: default;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, #ffe0b5, #f3bc7a, #ffe0b5);
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .hobby-card h3 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-shapes">
+  <div style="width: 250px; height: 250px; top: 5%; left: -60px; animation-duration: 22s;"></div>
+  <div style="width: 180px; height: 180px; bottom: 10%; right: -40px; animation-duration: 19s; animation-delay: 1s;"></div>
+  <div style="width: 140px; height: 140px; top: 40%; left: 80%; animation-duration: 24s;"></div>
+  <div style="width: 90px; height: 90px; bottom: 20%; left: 5%; animation-duration: 15s;"></div>
+</div>
+
+<main class="container">
+  
+  <!-- hero section with name, class & school -->
+  <div class="hero">
+    <div class="avatar">
+      <i class="fas fa-child"></i>
+    </div>
+    <h1>Bhavana</h1>
+    <div class="school-tag">
+      <i class="fas fa-school"></i> 4th Class | Harvest School
+    </div>
+    <div class="greeting">
+      <i class="fas fa-seedling"></i> Welcome to my happy world! <i class="fas fa-smile-wink"></i>
+    </div>
+  </div>
+
+  <!-- Hobbies main section: Reading & Dancing -->
+  <div class="hobby-showcase">
+    <!-- Reading card -->
+    <div class="hobby-card">
+      <div class="icon-circle">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <h3>Reading</h3>
+      <div class="hobby-desc">
+        <i class="fas fa-star-of-life" style="font-size: 0.7rem;"></i> Adventure stories & fairy tales <i class="fas fa-star-of-life" style="font-size: 0.7rem;"></i>
+      </div>
+      <p>I love getting lost in magical worlds, solving mysteries, and learning new things from every book I read. Books are my best friends!</p>
+      <div class="fun-fact">
+        <i class="fas fa-feather-alt"></i> FAVORITE: "The Secret Garden" & Harry Potter
+      </div>
+    </div>
+
+    <!-- Dancing card -->
+    <div class="hobby-card">
+      <div class="icon-circle">
+        <i class="fas fa-music"></i>
+      </div>
+      <h3>Dancing</h3>
+      <div class="hobby-desc">
+        <i class="fas fa-shoe-prints"></i> Hip-hop · Bollywood · Free style <i class="fas fa-shoe-prints"></i>
+      </div>
+      <p>When music plays, my feet just can't stay still! Dancing makes me feel happy, strong, and super creative.</p>
+      <div class="fun-fact">
+        <i class="fas fa-heart"></i> I dance every day after homework!
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini inspiration: how hobbies help -->
+  <div class="inspire-section">
+    <h2><i class="fas fa-sparkles"></i> Why I love my hobbies <i class="fas fa-sparkles"></i></h2>
+    <div class="inspire-icons">
+      <div class="inspire-item">
+        <i class="fas fa-brain"></i>
+        <p>Reading grows my imagination</p>
+      </div>
+      <div class="inspire-item">
+        <i class="fas fa-heartbeat"></i>
+        <p>Dancing keeps me joyful</p>
+      </div>
+      <div class="inspire-item">
+        <i class="fas fa-users"></i>
+        <p>I share stories & dance with friends</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal message & quote -->
+  <div class="message-box">
+    <p><i class="fas fa-pencil-alt"></i> Hello everyone! I'm Bhavana, a cheerful 4th grader at Harvest School. </p>
+    <p>Every day is a new adventure — either in a storybook or on the dance floor. My dream is to read 100 books this year and learn a cool new dance routine! My teachers and friends always support my hobbies and that makes me extra happy.</p>
+    <div class="quote">
+      ❝ Dance like nobody’s watching, read like you’re traveling the world! ❞
+    </div>
+    <p style="margin-top: 0.8rem;">🌟 <strong>Harvest School</strong> is where I grow and learn every single day. 🌟</p>
+  </div>
+
+  <!-- some fun facts / favorite books & dance styles -->
+  <div style="margin: 1rem 0 1rem 0;">
+    <h2 style="font-family: 'Fredoka One', cursive; color: #b45f28; text-align: center; font-size: 1.8rem;"><i class="fas fa-crown"></i> My Little Treasures <i class="fas fa-crown"></i></h2>
+  </div>
+  <div class="mini-gallery">
+    <div class="gallery-card">
+      <i class="fas fa-book"></i>
+      <span>📖 Charlotte's Web</span>
+    </div>
+    <div class="gallery-card">
+      <i class="fas fa-music"></i>
+      <span>💃 Zumba & Bhangra</span>
+    </div>
+    <div class="gallery-card">
+      <i class="fas fa-paintbrush"></i>
+      <span>📚 Library explorer</span>
+    </div>
+    <div class="gallery-card">
+      <i class="fas fa-graduation-cap"></i>
+      <span>🏆 Harvest School fest</span>
+    </div>
+  </div>
+
+  <!-- a small daily routine snippet that includes both hobbies -->
+  <div style="background: #ffffffcc; backdrop-filter: blur(4px); border-radius: 2rem; padding: 1.5rem; margin-top: 0.5rem;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+      <div style="flex: 2; min-width: 180px;">
+        <i class="fas fa-sun" style="color: #e69b3c; font-size: 1.8rem;"></i>
+        <h3 style="margin: 0.4rem 0; font-weight: 700;">My perfect day at Harvest School</h3>
+        <p>Morning assembly → Reading hour 📚 → Math & science → Lunch with friends → Dance club on Thursdays 💃 → Storytime before bed. I blend my hobbies with school life brilliantly!</p>
+      </div>
+      <div style="flex:1; text-align: center; background:#fae1bc; border-radius: 1.5rem; padding: 0.8rem;">
+        <i class="fas fa-clock"></i> "Reading calms my mind, dancing lifts my spirit"
+      </div>
+    </div>
+  </div>
+
+  <!-- social / harvest pride footer -->
+  <div class="footer">
+    <i class="fas fa-leaf"></i> Bhavana · 4th Class · Harvest School <i class="fas fa-leaf"></i><br>
+    <span style="font-size: 0.85rem;">✨ "Keep reading, keep dancing, keep shining!" ✨</span>
+    <hr>
+    <div>
+      <i class="fas fa-heart" style="color:#e68a2e;"></i> made with joy for my personal website <i class="fas fa-heart" style="color:#e68a2e;"></i>
+    </div>
+    <div style="margin-top: 0.5rem; font-size: 0.8rem;">
+      © 2025 Bhavana | Harvest School of dreams
+    </div>
+  </div>
+
+</main>
+
+<!-- small script to add dynamic hover effect message on avatar (just for fun) -->
+<script>
+  (function() {
+    const avatarDiv = document.querySelector('.avatar');
+    if(avatarDiv) {
+      avatarDiv.style.cursor = 'pointer';
+      avatarDiv.addEventListener('click', () => {
+        const messages = ["📚 Reading makes me fly! ✨", "💃 Dance is my heartbeat! 🎶", "🍎 Harvest School rocks!", "🌟 Bhavana loves you all!"];
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        const toast = document.createElement('div');
+        toast.innerText = randomMsg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#f7c77b';
+        toast.style.color = '#4c2a0b';
+        toast.style.padding = '0.8rem 1.5rem';
+        toast.style.borderRadius = '50px';
+        toast.style.fontWeight = 'bold';
+        toast.style.fontFamily = "'Quicksand', sans-serif";
+        toast.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+        toast.style.zIndex = '999';
+        toast.style.border = '1px solid #f3b263';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 500);
+        }, 2000);
+      });
+    }
+    // also adds a tiny fun effect on hobby cards
+    const cards = document.querySelectorAll('.hobby-card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const hobbyTitle = card.querySelector('h3')?.innerText;
+        if(hobbyTitle === 'Reading') {
+          const readSound = new Audio();
+          // no actual audio, just a console-free message vibe but we do visual
+          const pop = document.createElement('div');
+          pop.innerText = '📖 Turn the page! 📖';
+          pop.style.position = 'fixed';
+          pop.style.bottom = '70px';
+          pop.style.left = '30px';
+          pop.style.backgroundColor = '#fff1df';
+          pop.style.padding = '0.3rem 0.9rem';
+          pop.style.borderRadius = '30px';
+          pop.style.fontSize = '0.9rem';
+          pop.style.fontWeight = 'bold';
+          pop.style.borderLeft = '6px solid #c26b2e';
+          document.body.appendChild(pop);
+          setTimeout(() => pop.remove(), 1100);
+        } else if (hobbyTitle === 'Dancing') {
+          const danceDiv = document.createElement('div');
+          danceDiv.innerText = '🎵💃 groove time! 🕺🎵';
+          danceDiv.style.position = 'fixed';
+          danceDiv.style.bottom = '70px';
+          danceDiv.style.right = '30px';
+          danceDiv.style.backgroundColor = '#fee2bc';
+          danceDiv.style.padding = '0.3rem 0.9rem';
+          danceDiv.style.borderRadius = '30px';
+          danceDiv.style.fontSize = '0.9rem';
+          danceDiv.style.fontWeight = 'bold';
+          danceDiv.style.borderRight = '6px solid #e5943b';
+          document.body.appendChild(danceDiv);
+          setTimeout(() => danceDiv.remove(), 1100);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
